@@ -1,0 +1,15 @@
+body{
+    margin:0;
+    padding:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family: 'Comic Sans MS', cursive;
+    overflow:hidden;
+
+    background-image: url("anime.gif");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}

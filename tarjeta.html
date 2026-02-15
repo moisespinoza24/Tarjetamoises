@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feliz Cumpleaños</title>
+
+<style>
+body{
+    margin:0;
+    padding:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family: 'Comic Sans MS', cursive;
+    background: linear-gradient(135deg, #ff9ad5, #8ec5fc);
+    overflow:hidden;
+}
+
+/* Fondo personalizable */
+body::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background-image:url("anime.gif"); /* Aquí puedes cambiar la imagen */
+    background-size:cover;
+    background-position:center;
+    opacity:0.25;
+    z-index:-1;
+}
+
+.card{
+    background: rgba(255,255,255,0.9);
+    padding:30px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 0 30px rgba(0,0,0,0.3);
+    animation: flotar 3s infinite ease-in-out;
+}
+
+@keyframes flotar{
+    0%{transform:translateY(0px);}
+    50%{transform:translateY(-15px);}
+    100%{transform:translateY(0px);}
+}
+
+h1{
+    color:#ff4081;
+    font-size:28px;
+}
+
+p{
+    font-size:18px;
+    color:#333;
+}
+
+button{
+    padding:10px 20px;
+    border:none;
+    border-radius:10px;
+    background:#ff4081;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#e91e63;
+}
+
+.corazones{
+    position:absolute;
+    font-size:20px;
+    animation: caer 5s linear infinite;
+}
+
+@keyframes caer{
+    0%{transform:translateY(-100px);}
+    100%{transform:translateY(100vh);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>🎂 ¡Feliz Cumpleaños! 🎉</h1>
+    <p>Que este nuevo año esté lleno de sueños, alegría y mucho amor ✨</p>
+    <button onclick="mostrarMensaje()">Haz clic aquí 💖</button>
+</div>
+
+<script>
+function mostrarMensaje(){
+    alert("🌸 Que todos tus deseos se hagan realidad 🌸");
+}
+
+/* Animación de corazones */
+setInterval(()=>{
+    const corazon = document.createElement("div");
+    corazon.classList.add("corazones");
+    corazon.innerHTML = "💖";
+    corazon.style.left = Math.random()*100 + "vw";
+    corazon.style.animationDuration = (3 + Math.random()*2) + "s";
+    document.body.appendChild(corazon);
+
+    setTimeout(()=>{
+        corazon.remove();
+    },5000);
+},500);
+</script>
+
+</body>
+</html>
